@@ -439,7 +439,11 @@ class Hooks implements
 			'img_frameless',
 		];
 		$magicWords = [];
-		$factory = MediaWikiServices::getInstance()->getMagicWordFactory();
+		$services = MediaWikiServices::getInstance();
+		if ( $services->getExtensionRegistry()->isLoaded( 'StructuredContent' ) ) {
+			$requiredMagicWords[] = 'SQuote';
+		}
+		$factory = $services->getMagicWordFactory();
 		foreach ( $requiredMagicWords as $name ) {
 			$magicWords[$name] = $factory->get( $name )->getSynonyms();
 		}

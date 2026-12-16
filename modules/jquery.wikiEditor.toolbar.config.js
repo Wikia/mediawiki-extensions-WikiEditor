@@ -328,6 +328,15 @@ const toolbarConfig = {
 									ownline: true
 								}
 							}
+						},
+						table: {
+							label: mw.msg( 'wikieditor-toolbar-tool-table' ),
+							type: 'button',
+							oouiIcon: 'table',
+							action: {
+								type: 'dialog',
+								module: 'insert-table'
+							}
 						}
 					}
 				}
@@ -763,6 +772,31 @@ const toolbarConfig = {
 // Remove the signature button on non-signature namespaces
 if ( !mw.Title.wantSignaturesNamespace( mw.config.get( 'wgNamespaceNumber' ) ) ) {
 	delete toolbarConfig.toolbar.main.groups.insert.tools.signature;
+}
+
+if ( mw.config.get( 'wgEnableStructuredContent' ) && configData.magicWords.SQuote ) {
+	toolbarConfig.toolbar.advanced.groups.insert.tools.squote = {
+		label: mw.msg( 'structured-content-structured-quote-title' ),
+		type: 'button',
+		oouiIcon: 'quotes',
+		action: {
+			type: 'encapsulate',
+			options: {
+				pre: '{{#' + configData.magicWords.SQuote[ 0 ] + ':\n',
+				peri: [
+					'|id=<' + mw.msg( 'structured-content-squote-parserfunc-parameter-id-desc' ) + '>',
+					'|text=<' + mw.msg( 'structured-content-structured-quote-doc-templatedata-parameter-text-desc' ) + '>',
+					'|speaker=<' + mw.msg( 'structured-content-structured-quote-doc-templatedata-parameter-speaker-desc' ) + '>',
+					'|receiver=<' + mw.msg( 'structured-content-structured-quote-doc-templatedata-parameter-receiver-desc' ) + '>',
+					'|attribution=<' + mw.msg( 'structured-content-structured-quote-doc-templatedata-parameter-attribution-desc' ) + '>',
+					'|source=<' + mw.msg( 'structured-content-structured-quote-doc-templatedata-parameter-source-desc' ) + '>',
+					'|template=<' + mw.msg( 'structured-content-squote-parserfunc-parameter-template-desc' ) + '>'
+				].join( '\n' ),
+				post: '\n}}',
+				ownline: true
+			}
+		}
+	};
 }
 
 module.exports = toolbarConfig;
