@@ -329,6 +329,7 @@ const toolbarConfig = {
 								}
 							}
 						},
+						// Fandom - start: table tool moved here from jquery.wikiEditor.dialogs.config.js
 						table: {
 							label: mw.msg( 'wikieditor-toolbar-tool-table' ),
 							type: 'button',
@@ -338,6 +339,7 @@ const toolbarConfig = {
 								module: 'insert-table'
 							}
 						}
+						// Fandom - end
 					}
 				}
 			}
@@ -774,6 +776,7 @@ if ( !mw.Title.wantSignaturesNamespace( mw.config.get( 'wgNamespaceNumber' ) ) )
 	delete toolbarConfig.toolbar.main.groups.insert.tools.signature;
 }
 
+// Fandom - start: StructuredContent quote tool
 if ( mw.config.get( 'wgEnableStructuredContent' ) && configData.magicWords.SQuote ) {
 	toolbarConfig.toolbar.advanced.groups.insert.tools.squote = {
 		label: mw.msg( 'structured-content-structured-quote-title' ),
@@ -798,5 +801,6 @@ if ( mw.config.get( 'wgEnableStructuredContent' ) && configData.magicWords.SQuot
 		}
 	};
 }
+// Fandom - end
 
 module.exports = toolbarConfig;

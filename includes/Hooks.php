@@ -439,11 +439,13 @@ class Hooks implements
 			'img_frameless',
 		];
 		$magicWords = [];
+		// Fandom - start: StructuredContent quote tool needs the SQuote magic word
 		$services = MediaWikiServices::getInstance();
 		if ( $services->getExtensionRegistry()->isLoaded( 'StructuredContent' ) ) {
 			$requiredMagicWords[] = 'SQuote';
 		}
 		$factory = $services->getMagicWordFactory();
+		// Fandom - end
 		foreach ( $requiredMagicWords as $name ) {
 			$magicWords[$name] = $factory->get( $name )->getSynonyms();
 		}

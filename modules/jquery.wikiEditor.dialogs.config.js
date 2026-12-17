@@ -56,6 +56,8 @@ module.exports = {
 					}
 				}
 			} )
+			// Fandom - start: the table tool moved to the advanced insert group in jquery.wikiEditor.toolbar.config.js
+			// Fandom - end
 			.wikiEditor( 'addToToolbar', {
 				section: 'secondary',
 				group: 'default',
