@@ -328,8 +328,8 @@ const toolbarConfig = {
 									ownline: true
 								}
 							}
-						},
 						// Fandom - start: table tool moved here from jquery.wikiEditor.dialogs.config.js
+						},
 						table: {
 							label: mw.msg( 'wikieditor-toolbar-tool-table' ),
 							type: 'button',
